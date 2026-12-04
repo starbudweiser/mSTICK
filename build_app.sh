@@ -72,8 +72,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-if [ -x "$TOOLS/MAC/_tools/sign_app.sh" ]; then
-    "$TOOLS/MAC/_tools/sign_app.sh" "$APP"
+if [ -x "/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh" ]; then
+    "/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh" "$APP"
 else
     codesign --force --deep --sign - "$APP"   # signature ad hoc hors de ma machine
 fi
