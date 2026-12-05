@@ -12,7 +12,7 @@ app.setActivationPolicy(.accessory)
 
 /// Essais : rendu hors écran de l'interface (aucune fenêtre ouverte devant le travail en cours).
 let captures: [(String, @MainActor (AppDelegate, String) -> Void)] = [
-    ("--capture-note", Capture.note), ("--capture-all", Capture.all),
+    ("--capture-note", Capture.note), ("--capture-all", Capture.all), ("--capture-fan", Capture.fan),
     ("--capture-settings", { Capture.settings($0, $1, tab: 0) }),
     ("--capture-about", { _, p in Capture.about(p) }),
 ]

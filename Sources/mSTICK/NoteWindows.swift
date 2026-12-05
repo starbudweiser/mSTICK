@@ -154,7 +154,7 @@ final class NoteWindows: NSObject, NSWindowDelegate {
         close(id, deleteIfEmpty: false)
         let gone = store.delete([id])
         guard !gone.isEmpty else { return }
-        Toast.show(L("toast.deleted"), action: L("toast.undo")) { [weak self] in
+        Toast.show(L("toast.deleted"), action: L("toast.undo"), near: frame) { [weak self] in
             self?.store.restore(gone)
             if let frame { self?.defaults.set(NSStringFromRect(frame), forKey: "frame." + id.uuidString) }
             self?.open(id)

@@ -50,6 +50,12 @@ enum Capture {
         png(NSHostingView(rootView: SettingsView(store: delegate.store)), size: NSSize(width: 520, height: 560), to: path)
     }
 
+    static func fan(_ delegate: AppDelegate, _ path: String) {
+        let model = FanModel()
+        model.notes = delegate.store.active
+        png(NSHostingView(rootView: FanView(model: model).environment(\.colorScheme, .dark)), size: NSSize(width: 640, height: 360), to: path)
+    }
+
     static func about(_ path: String) {
         let window = About.makeWindow()
         guard let view = window.contentView else { return }

@@ -1,13 +1,13 @@
 import AppKit
 import SwiftUI
 
-/// Petit message en bas de l'écran avec un bouton (« Annuler » après une suppression). Sans prendre le focus.
+/// Petit message à l'endroit de l'action, avec un bouton (« Annuler » après une suppression). Sans prendre le focus.
 @MainActor
 enum Toast {
     private static var panel: NSPanel?
     private static var timer: Timer?
 
-    static func show(_ message: String, action: String, duration: TimeInterval = 10, perform: @escaping () -> Void) {
+    static func show(_ message: String, action: String, near: NSRect? = nil, duration: TimeInterval = 10, perform: @escaping () -> Void) {
         dismiss()
         let view = ToastView(message: message, action: action) { perform(); dismiss() }
         let host = NSHostingView(rootView: view)
@@ -18,8 +18,12 @@ enum Toast {
         p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = true
         p.level = .statusBar
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        if let screen = NSScreen.main {
-            p.setFrameOrigin(NSPoint(x: screen.visibleFrame.midX - p.frame.width / 2, y: screen.visibleFrame.minY + 40))
+        let anchor = near ?? NSRect(origin: NSEvent.mouseLocation, size: .zero)
+        let center = NSPoint(x: anchor.midX, y: anchor.midY)
+        if let area = (NSScreen.screens.first { $0.frame.contains(center) } ?? NSScreen.main)?.visibleFrame {
+            let x = min(max(center.x - p.frame.width / 2, area.minX), area.maxX - p.frame.width)
+            let y = min(max(center.y - p.frame.height / 2, area.minY), area.maxY - p.frame.height)
+            p.setFrameOrigin(NSPoint(x: x, y: y))
         }
         p.orderFrontRegardless()
         panel = p

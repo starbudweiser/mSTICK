@@ -115,11 +115,10 @@ struct FanView: View {
                 ForEach(Array(model.notes.enumerated()), id: \.element.id) { i, note in
                     let d = i - model.index
                     if abs(d) <= 4 {
-                        FanCard(note: note, dark: true)
+                        FanCard(note: note, dark: true, dim: Double(abs(d)) * 0.16)
                             .scaleEffect(1 - CGFloat(abs(d)) * 0.06)
-                            .rotationEffect(.degrees(Double(d) * 3.2), anchor: .bottom)
-                            .offset(x: CGFloat(d) * 62, y: CGFloat(abs(d)) * 5)
-                            .opacity(1 - Double(abs(d)) * 0.14)
+                            .rotationEffect(.degrees(Double(d) * 2.4), anchor: .bottom)
+                            .offset(x: CGFloat(d) * 40, y: CGFloat(abs(d)) * 5) // 4 cartes d'un côté doivent tenir dans le panneau
                             .zIndex(Double(-abs(d)))
                             .onTapGesture { if d == 0 { model.onOpen(note.id) } else { model.move(d) } }
                     }
@@ -132,7 +131,9 @@ struct FanView: View {
                     Text(L("fan.hint")).socle(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
                     Spacer()
                     if !model.notes.isEmpty { Text("\(model.index + 1) / \(model.notes.count)").socle(Socle.T.monoSm).foregroundStyle(Socle.C.textMuted) }
-                    Button(L("fan.library")) { model.onLibrary() }.buttonStyle(.link).font(.system(size: 11))
+                    Button { model.onLibrary() } label: {
+                        Text(L("fan.library")).font(.system(size: 12)).foregroundStyle(Socle.C.accent).padding(.horizontal, 12).frame(height: Socle.M.sizeControl).contentShape(Rectangle())
+                    }.buttonStyle(.plain)
                 }
                 .padding(.horizontal, 18).padding(.bottom, 12)
             }
@@ -144,16 +145,27 @@ struct FanView: View {
 private struct FanCard: View {
     let note: Note
     let dark: Bool
+    /// Assombrit les cartes de derrière sans les rendre transparentes (le texte des autres ne traverse pas).
+    let dim: Double
     var body: some View {
         let t = NoteTheme(color: note.color, dark: dark)
         VStack(spacing: 0) {
             Text(note.displayTitle(fallback: L("note.untitled"))).font(.system(size: 11, weight: .semibold)).foregroundStyle(t.accent).lineLimit(1)
                 .frame(maxWidth: .infinity).frame(height: NoteMetrics.titleHeight)
-            Text(note.body.isEmpty ? " " : String(note.body.prefix(220))).font(.system(size: 12)).foregroundStyle(t.text)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).padding(.horizontal, 12).padding(.bottom, 10)
+            // En surimpression : un texte long ne doit pas pousser le titre hors de la carte.
+            Color.clear
+                .overlay(alignment: .top) {
+                    MarkdownPreview(text: String(note.body.prefix(400)), size: 12, strong: t.text, ink: t.text, muted: t.text.opacity(0.6), tint: t.accent, line: t.text.opacity(0.25))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 12)
+                }
+                .clipped()
+                .padding(.bottom, 10)
+                .allowsHitTesting(false)
         }
         .frame(width: 250, height: 190)
         .background(t.bg)
+        .overlay(Color.black.opacity(dim).allowsHitTesting(false))
         .clipShape(RoundedRectangle(cornerRadius: NoteMetrics.corner))
         .overlay(RoundedRectangle(cornerRadius: NoteMetrics.corner).stroke(Color.white.opacity(0.1), lineWidth: 0.5))
         .shadow(color: .black.opacity(0.35), radius: 8, y: 3)

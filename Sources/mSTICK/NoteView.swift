@@ -4,7 +4,9 @@ import mSTICKCore
 
 enum NoteMetrics {
     /// Hauteur de la barre de titre : c'est aussi celle d'une note repliée dans une pile.
-    static let titleHeight: CGFloat = 26
+    static let titleHeight: CGFloat = 34
+    /// Largeur cliquable des boutons de la barre de titre.
+    static let buttonWidth: CGFloat = 34
     static let corner: CGFloat = 12
 }
 
@@ -115,13 +117,13 @@ struct NoteView: View {
         let empty = note.title.trimmingCharacters(in: .whitespaces).isEmpty && note.displayTitle(fallback: "") .isEmpty
         let closeButton = CloseButton(style: prefs.closeStyle, color: t.accent) { vm.onClose() }
         let gear = Button { options = true } label: {
-            Image(systemName: "ellipsis").font(.system(size: 11, weight: .bold)).foregroundStyle(t.accent.opacity(0.75)).frame(width: 22, height: NoteMetrics.titleHeight)
+            Image(systemName: "ellipsis").font(.system(size: 11, weight: .bold)).foregroundStyle(t.accent.opacity(0.75)).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
         }
         .buttonStyle(.plain).help(L("note.options"))
         .opacity(chromeVisible || vm.collapsed ? 1 : 0)
         .popover(isPresented: $options, arrowEdge: .bottom) { optionsView }
         let modeButton = Button { vm.focusPending = !vm.editing; vm.editing.toggle() } label: {
-            Image(systemName: vm.editing ? "eye" : "pencil").font(.system(size: 10, weight: .bold)).foregroundStyle(t.accent.opacity(0.75)).frame(width: 22, height: NoteMetrics.titleHeight)
+            Image(systemName: vm.editing ? "eye" : "pencil").font(.system(size: 10, weight: .bold)).foregroundStyle(t.accent.opacity(0.75)).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
         }
         .buttonStyle(.plain).help(L(vm.editing ? "note.mode.render" : "note.mode.edit"))
         .opacity(chromeVisible && !vm.collapsed ? 1 : 0)
@@ -137,11 +139,11 @@ struct NoteView: View {
                     Text(title).lineLimit(1).opacity(empty ? 0.55 : 1)
                 }
             }
-            .font(.system(size: 11, weight: .semibold)).tracking(0.2).foregroundStyle(t.accent).padding(.horizontal, 54)
+            .font(.system(size: 11, weight: .semibold)).tracking(0.2).foregroundStyle(t.accent).padding(.horizontal, 2 * NoteMetrics.buttonWidth + 4)
             HStack(spacing: 0) {
                 if prefs.closeLeft { closeButton; Spacer(minLength: 0); modeButton; gear } else { gear; modeButton; Spacer(minLength: 0); closeButton }
             }
-            .padding(.horizontal, 5)
+            .padding(.horizontal, 2)
         }
         .frame(height: NoteMetrics.titleHeight)
         .contentShape(Rectangle())
@@ -153,10 +155,10 @@ struct NoteView: View {
     // MARK: Barre d'outils (au survol)
 
     private func toolbar(_ t: NoteTheme) -> some View {
-        HStack(spacing: 2) {
+        HStack(spacing: 0) {
             Button { withAnimation(.easeOut(duration: 0.15)) { vm.showFormat.toggle() } } label: {
-                Text("Aa").font(.system(size: 12, weight: .bold)).foregroundStyle(t.text).frame(width: 28, height: 22)
-                    .background(vm.showFormat ? t.text.opacity(0.14) : .clear).clipShape(RoundedRectangle(cornerRadius: 5))
+                Text("Aa").font(.system(size: 12, weight: .bold)).foregroundStyle(t.text).frame(minWidth: 20, maxWidth: 34).frame(height: 30)
+                    .background(vm.showFormat ? t.text.opacity(0.14) : .clear).clipShape(RoundedRectangle(cornerRadius: 5)).contentShape(Rectangle())
             }
             .buttonStyle(.plain).help(L("note.format"))
             if vm.showFormat {
@@ -170,15 +172,15 @@ struct NoteView: View {
                 formatButton(t, "checkmark.square", L("format.checks")) { vm.editor?.togglePrefix("- [ ] ") }
                 formatButton(t, "link", L("format.link")) { vm.editor?.insertLink() }
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal, 8).padding(.vertical, 4)
+        .padding(.horizontal, 4).padding(.vertical, 2)
         .background(WindowDragArea())
     }
 
     private func formatButton(_ t: NoteTheme, _ symbol: String, _ help: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 11, weight: .semibold)).foregroundStyle(t.text).frame(width: 24, height: 22)
+            Image(systemName: symbol).font(.system(size: 11, weight: .semibold)).foregroundStyle(t.text).frame(minWidth: 18, maxWidth: 30).frame(height: 30).contentShape(Rectangle())
         }
         .buttonStyle(.plain).help(help)
     }
@@ -193,18 +195,20 @@ struct NoteView: View {
                 Spacer(minLength: 0)
                 if on { Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(Socle.C.accent) }
             }
+            .frame(minHeight: 30)
             .contentShape(Rectangle())
         }.buttonStyle(.plain)
     }
 
     private var optionsView: some View {
-        VStack(alignment: .leading, spacing: 9) {
+        VStack(alignment: .leading, spacing: 6) {
             Text(L("note.color")).socle(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
-            LazyVGrid(columns: Array(repeating: GridItem(.fixed(22), spacing: 6), count: 8), spacing: 6) {
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(28), spacing: 0), count: 8), spacing: 0) {
                 ForEach(prefs.allColors, id: \.self) { id in
                     Button { store.update(vm.id) { $0.color = id } } label: {
                         Circle().fill(Color(noteColor: id)).frame(width: 20, height: 20)
                             .overlay(Circle().stroke(note.color == id ? Socle.C.accent : Color.black.opacity(0.25), lineWidth: note.color == id ? 2 : 1))
+                            .frame(width: 28, height: 28).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                 }
@@ -222,10 +226,10 @@ struct NoteView: View {
             if vm.inStack {
                 Divider()
                 Text(L("stack.title")).socle(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
-                HStack(spacing: 6) {
-                    Button(L("stack.spectrum")) { vm.onColorStack(.spectrum) }
-                    Button(L("stack.unique")) { vm.onColorStack(.unique) }
-                    Button(L("stack.same")) { vm.onColorStack(.same) }
+                HStack(spacing: 14) {
+                    Button { vm.onColorStack(.spectrum) } label: { Text(L("stack.spectrum")).frame(minHeight: 28).contentShape(Rectangle()) }
+                    Button { vm.onColorStack(.unique) } label: { Text(L("stack.unique")).frame(minHeight: 28).contentShape(Rectangle()) }
+                    Button { vm.onColorStack(.same) } label: { Text(L("stack.same")).frame(minHeight: 28).contentShape(Rectangle()) }
                 }.buttonStyle(.link).font(.system(size: 11))
                 checkRow("stack.remove", "rectangle.badge.minus", false) { options = false; vm.onRemoveFromStack() }
                 checkRow("stack.unstack", "rectangle.expand.vertical", false) { options = false; vm.onUnstack() }
@@ -233,14 +237,14 @@ struct NoteView: View {
             }
             Divider()
             Button { options = false; store.setArchived([vm.id], !note.archived); vm.onClose() } label: {
-                Label(L(note.archived ? "note.unarchive" : "note.archive"), systemImage: note.archived ? "tray.and.arrow.up" : "archivebox").socle(Socle.T.body)
+                Label(L(note.archived ? "note.unarchive" : "note.archive"), systemImage: note.archived ? "tray.and.arrow.up" : "archivebox").socle(Socle.T.body).frame(maxWidth: .infinity, minHeight: 30, alignment: .leading).contentShape(Rectangle())
             }.buttonStyle(.plain)
             Button { options = false; vm.onDelete() } label: {
-                Label(L("note.delete"), systemImage: "trash").socle(Socle.T.body).foregroundStyle(Socle.C.danger)
+                Label(L("note.delete"), systemImage: "trash").socle(Socle.T.body).foregroundStyle(Socle.C.danger).frame(maxWidth: .infinity, minHeight: 30, alignment: .leading).contentShape(Rectangle())
             }.buttonStyle(.plain)
         }
         .padding(14)
-        .frame(width: 222, alignment: .leading)
+        .frame(width: 252, alignment: .leading)
     }
 }
 
@@ -287,7 +291,7 @@ struct CloseButton: View {
     @State private var hover = false
     var body: some View {
         Button(action: action) {
-            CloseGlyph(style: style, color: color).opacity(hover ? 1 : 0.6).frame(width: 22, height: NoteMetrics.titleHeight)
+            CloseGlyph(style: style, color: color).opacity(hover ? 1 : 0.6).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
         }
         .buttonStyle(.plain).onHover { hover = $0 }.help(L("note.close"))
     }

@@ -69,6 +69,7 @@ struct AllNotesView: View {
             }
             Spacer(minLength: 0)
         }
+        .padding(.vertical, 5)
         .contentShape(Rectangle())
         // Double-clic en parallèle : un onTapGesture(count: 2) placé avant retient le simple clic ~0,5 s.
         .simultaneousGesture(TapGesture(count: 2).onEnded { open(note.id) })
@@ -141,7 +142,7 @@ struct AllNotesView: View {
     private func delete() {
         let gone = store.delete(chosen.map(\.id))
         model.selection = []
-        Toast.show(L("toast.deleted.many", gone.count), action: L("toast.undo")) { store.restore(gone) }
+        Toast.show(L("toast.deleted.many", gone.count), action: L("toast.undo"), near: NSApp.mainWindow?.frame) { store.restore(gone) }
     }
 
     private func export(_ format: ExportFormat) {

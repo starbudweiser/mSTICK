@@ -53,6 +53,7 @@ struct SettingsView: View {
                     HStack(spacing: 6) {
                         ForEach(prefs.customColors, id: \.self) { hex in
                             Circle().fill(Color(noteColor: hex)).frame(width: 22, height: 22).overlay(Circle().stroke(Socle.C.borderStrong))
+                                .frame(width: Socle.M.sizeControl, height: Socle.M.sizeControl).contentShape(Rectangle())
                                 .help(L("settings.colors.remove"))
                                 .onTapGesture { prefs.customColors.removeAll { $0 == hex } }
                         }
@@ -73,6 +74,7 @@ struct SettingsView: View {
                             .frame(maxWidth: .infinity).padding(.vertical, 8)
                             .background(prefs.closeStyle == style ? Socle.C.accent.opacity(0.18) : Socle.C.surfaceRaised)
                             .overlay(Rectangle().stroke(prefs.closeStyle == style ? Socle.C.accent : Socle.C.border))
+                            .contentShape(Rectangle())
                         }.buttonStyle(.plain)
                     }
                 }
