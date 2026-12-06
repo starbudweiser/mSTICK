@@ -49,7 +49,7 @@ struct SettingsView: View {
                 }
                 row("settings.fontsize") { Picker("", selection: $prefs.fontSize) { ForEach(Prefs.fontSizes, id: \.self) { Text("\($0) pt").tag($0) } }.labelsHidden().frame(width: 180) }
                 VStack(alignment: .leading, spacing: Socle.M.space2) {
-                    Text(L("settings.colors")).socle(Socle.T.body).foregroundStyle(Socle.C.text)
+                    Text(L("settings.colors")).txt(Socle.T.body).foregroundStyle(Socle.C.text)
                     HStack(spacing: 6) {
                         ForEach(prefs.customColors, id: \.self) { hex in
                             Circle().fill(Color(noteColor: hex)).frame(width: 22, height: 22).overlay(Circle().stroke(Socle.C.borderStrong))
@@ -58,10 +58,15 @@ struct SettingsView: View {
                                 .onTapGesture { prefs.customColors.removeAll { $0 == hex } }
                         }
                         ColorPicker("", selection: $newColor, supportsOpacity: false).labelsHidden()
-                        Button(L("settings.colors.add")) { if let hex = hexString(newColor), !prefs.customColors.contains(hex) { prefs.customColors.append(hex) } }
+                        Button(txt: L("settings.colors.add")) { if let hex = hexString(newColor), !prefs.customColors.contains(hex) { prefs.customColors.append(hex) } }
                             .buttonStyle(SocleButtonStyle(.secondary, height: Socle.M.sizeControl)).fixedSize()
                     }
                 }
+            }
+            section("settings.reading") {
+                toggle("look.legible", $prefs.legibleFont)
+                wrapRow("look.textSize") { Segments(values: Look.textSizes, current: prefs.textSize) { prefs.textSize = $0 } }
+                wrapRow("look.zoom") { Segments(values: InterfaceZoom.levels, current: prefs.zoom) { prefs.zoom = $0 } }
             }
             section("settings.close") {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
@@ -69,7 +74,7 @@ struct SettingsView: View {
                         Button { prefs.closeStyle = style } label: {
                             VStack(spacing: 6) {
                                 CloseGlyph(style: style, color: Socle.C.text, size: 14).frame(height: 18)
-                                Text(L("close." + style.rawValue)).socle(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
+                                Text(L("close." + style.rawValue)).txt(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
                             }
                             .frame(maxWidth: .infinity).padding(.vertical, 8)
                             .background(prefs.closeStyle == style ? Socle.C.accent.opacity(0.18) : Socle.C.surfaceRaised)
@@ -92,7 +97,7 @@ struct SettingsView: View {
             }
             section("settings.system") {
                 toggle("settings.menubar", $prefs.menuBarIcon)
-                Toggle(L("settings.login"), isOn: Binding(get: { startAtLogin }, set: setLogin)).toggleStyle(.checkbox).socle(Socle.T.body)
+                Toggle(L("settings.login"), isOn: Binding(get: { startAtLogin }, set: setLogin)).toggleStyle(.checkbox).txt(Socle.T.body)
             }
         }
     }
@@ -114,7 +119,7 @@ struct SettingsView: View {
             ForEach(HotkeyAction.allCases, id: \.self) { action in
                 row("hotkey." + action.rawValue) { HotkeyRecorder(action: action) }
             }
-            Text(L("settings.shortcuts.hint")).socle(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
+            Text(L("settings.shortcuts.hint")).txt(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
         }
     }
 
@@ -125,19 +130,19 @@ struct SettingsView: View {
             section("settings.sync") {
                 toggle("settings.sync.enable", $prefs.syncEnabled)
                 folderRow(path: $prefs.syncPath, enabled: prefs.syncEnabled)
-                Text(L("settings.sync.hint")).socle(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
+                Text(L("settings.sync.hint")).txt(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
                 HStack {
-                    Button(L("settings.sync.now")) { store.syncNow() }.buttonStyle(SocleButtonStyle(.secondary, height: Socle.M.sizeControl)).fixedSize().disabled(!prefs.syncEnabled)
-                    if let error = store.lastSyncError { Text(error).socle(Socle.T.meta).foregroundStyle(Socle.C.danger).lineLimit(2) }
+                    Button(txt: L("settings.sync.now")) { store.syncNow() }.buttonStyle(SocleButtonStyle(.secondary, height: Socle.M.sizeControl)).fixedSize().disabled(!prefs.syncEnabled)
+                    if let error = store.lastSyncError { Text(error).txt(Socle.T.meta).foregroundStyle(Socle.C.danger).lineLimit(2) }
                 }
             }
             section("settings.markdown") {
                 toggle("settings.markdown.enable", $prefs.markdownEnabled)
                 folderRow(path: $prefs.markdownPath, enabled: prefs.markdownEnabled)
-                Text(L("settings.markdown.hint")).socle(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
+                Text(L("settings.markdown.hint")).txt(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
             }
             section("settings.privacy") {
-                Text(L("settings.privacy.text")).socle(Socle.T.body).foregroundStyle(Socle.C.textMuted).fixedSize(horizontal: false, vertical: true)
+                Text(L("settings.privacy.text")).txt(Socle.T.body).foregroundStyle(Socle.C.textMuted).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -145,9 +150,9 @@ struct SettingsView: View {
     private func folderRow(path: Binding<String>, enabled: Bool) -> some View {
         HStack {
             Text(path.wrappedValue.isEmpty ? L("settings.folder.none") : (path.wrappedValue as NSString).abbreviatingWithTildeInPath)
-                .socle(Socle.T.monoSm).foregroundStyle(Socle.C.textMuted).lineLimit(1).truncationMode(.middle)
+                .txt(Socle.T.monoSm).foregroundStyle(Socle.C.textMuted).lineLimit(1).truncationMode(.middle)
             Spacer()
-            Button(L("settings.folder.choose")) {
+            Button(txt: L("settings.folder.choose")) {
                 let panel = NSOpenPanel()
                 panel.canChooseDirectories = true; panel.canChooseFiles = false; panel.canCreateDirectories = true
                 if panel.runModal() == .OK, let url = panel.url { path.wrappedValue = url.path }
@@ -161,9 +166,9 @@ struct SettingsView: View {
     private var updates: some View {
         section("settings.updates") {
             toggle("settings.autoupdate", $prefs.autoUpdate)
-            Button(L("update.check")) { UpdateEngine.shared.checkNow() }.buttonStyle(SocleButtonStyle(.secondary, height: Socle.M.sizeControl)).fixedSize()
+            Button(txt: L("update.check")) { UpdateEngine.shared.checkNow() }.buttonStyle(SocleButtonStyle(.secondary, height: Socle.M.sizeControl)).fixedSize()
             Text(L("about.version", Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?", Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"))
-                .socle(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
+                .txt(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
         }
     }
 
@@ -171,7 +176,7 @@ struct SettingsView: View {
 
     private func section<C: View>(_ key: String, @ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: Socle.M.space3) {
-            Text(L(key)).socle(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
+            Text(L(key)).txt(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
             VStack(alignment: .leading, spacing: Socle.M.space3) { content() }
                 .padding(Socle.M.space3).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Socle.C.surface).overlay(Rectangle().stroke(Socle.C.border))
@@ -179,11 +184,15 @@ struct SettingsView: View {
     }
 
     private func row<C: View>(_ key: String, @ViewBuilder _ control: () -> C) -> some View {
-        HStack { Text(L(key)).socle(Socle.T.body).foregroundStyle(Socle.C.text); Spacer(); control() }
+        HStack { Text(L(key)).txt(Socle.T.body).foregroundStyle(Socle.C.text); Spacer(); control() }
+    }
+
+    private func wrapRow<C: View>(_ key: String, @ViewBuilder _ control: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: Socle.M.space2) { Text(L(key)).txt(Socle.T.body).foregroundStyle(Socle.C.text); control() }
     }
 
     private func toggle(_ key: String, _ binding: Binding<Bool>) -> some View {
-        Toggle(L(key), isOn: binding).toggleStyle(.checkbox).socle(Socle.T.body)
+        Toggle(L(key), isOn: binding).toggleStyle(.checkbox).txt(Socle.T.body)
     }
 }
 
@@ -201,10 +210,10 @@ struct HotkeyRecorder: View {
                 Button(recording ? L("shortcut.recording") : prefs.hotkey(action).map(KeyName.label) ?? L("shortcut.none")) { recording ? stop() : start() }
                     .buttonStyle(SocleButtonStyle(.secondary, height: Socle.M.sizeControl)).frame(minWidth: 110)
                 if prefs.hotkeys[action.rawValue] != nil, !recording {
-                    Button(L("shortcut.reset")) { prefs.resetHotkey(action) }.buttonStyle(SocleButtonStyle(.tertiary, height: Socle.M.sizeControl)).fixedSize()
+                    Button(txt: L("shortcut.reset")) { prefs.resetHotkey(action) }.buttonStyle(SocleButtonStyle(.tertiary, height: Socle.M.sizeControl)).fixedSize()
                 }
             }
-            if let message { Text(message).socle(Socle.T.meta).foregroundStyle(Socle.C.danger) }
+            if let message { Text(message).txt(Socle.T.meta).foregroundStyle(Socle.C.danger) }
         }
         .onDisappear { stop() }
     }
@@ -243,14 +252,15 @@ final class SettingsWindow {
     private var window: NSWindow?
     func show(store: NoteStore, quietly: Bool = false) {
         if window == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 560), styleMask: [.titled, .closable], backing: .buffered, defer: false)
+            let w = ZoomableWindow(contentRect: NSRect(x: 0, y: 0, width: 520 * Look.zoom, height: 560 * Look.zoom), styleMask: [.titled, .closable], backing: .buffered, defer: false)
             w.isReleasedWhenClosed = false
             w.title = L("settings.title")
-            w.contentView = NSHostingView(rootView: SettingsView(store: store))
+            w.contentView = NSHostingView(rootView: ZoomRoot { SettingsView(store: store) })
             w.center()
             window = w
         }
         if quietly { window?.orderFront(nil) } else { window?.present() }
     }
+    func rescale(_ ratio: CGFloat) { window?.scaleFrame(by: ratio) }
     var contentView: NSView? { window?.contentView }
 }

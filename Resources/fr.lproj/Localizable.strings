@@ -99,7 +99,7 @@
 "settings.defaultfont" = "Police des notes";
 "settings.folder.choose" = "Choisir…";
 "settings.folder.none" = "Aucun dossier choisi";
-"settings.fontsize" = "Taille du texte";
+"settings.fontsize" = "Taille du texte des notes";
 "settings.fullscreen" = "Afficher sur les applis en plein écran";
 "settings.login" = "Démarrer à l'ouverture de session";
 "settings.look" = "Apparence";
@@ -180,3 +180,12 @@
 "menu.selectAll" = "Tout sélectionner";
 "menu.window" = "Fenêtre";
 "menu.close" = "Fermer";
+"settings.reading" = "Lecture";
+"look.legible" = "Police très lisible";
+"look.textSize" = "Taille du texte";
+"look.zoom" = "Taille de l'interface";
+"menu.view" = "Présentation";
+"menu.zoomIn" = "Agrandir";
+"menu.zoomOut" = "Réduire";
+"menu.zoomReset" = "Taille réelle";
+"about.support" = "Soutenir le projet";

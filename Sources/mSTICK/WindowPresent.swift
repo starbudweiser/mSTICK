@@ -13,4 +13,12 @@ extension NSWindow {
             self.makeKeyAndOrderFront(nil)
         }
     }
+
+    /// Agrandit ou réduit la fenêtre, coin haut gauche fixe, sans dépasser l'écran.
+    @MainActor func scaleFrame(by ratio: CGFloat) {
+        let area = screen?.visibleFrame
+        var size = NSSize(width: (frame.width * ratio).rounded(), height: (frame.height * ratio).rounded())
+        if let area { size.width = min(size.width, area.width); size.height = min(size.height, area.height) }
+        setFrame(NSRect(x: frame.minX, y: frame.maxY - size.height, width: size.width, height: size.height), display: true)
+    }
 }

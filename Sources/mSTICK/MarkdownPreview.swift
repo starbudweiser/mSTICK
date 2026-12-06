@@ -41,7 +41,7 @@ struct MarkdownPreview: View {
             HStack(spacing: 10) { Rectangle().fill(line).frame(width: 3); inline(s).foregroundStyle(muted) }
         case .rule: Divider().overlay(line).padding(.vertical, 4)
         case .code(let s):
-            Text(s).font(.system(size: size * 0.9, design: .monospaced)).padding(8).frame(maxWidth: .infinity, alignment: .leading)
+            Text(s).font(.ui(size: size * 0.9, design: .monospaced)).padding(8).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color.primary.opacity(0.07)).clipShape(RoundedRectangle(cornerRadius: 4))
         case .table(let rows):
             Grid(alignment: .leading, horizontalSpacing: 0, verticalSpacing: 0) {
@@ -60,8 +60,8 @@ struct MarkdownPreview: View {
     }
 
     private func f(_ pt: CGFloat, _ w: Font.Weight) -> Font {
-        if let family, !family.isEmpty { return .custom(family, size: pt).weight(w) }
-        return .system(size: pt, weight: w)
+        if let family, !family.isEmpty { return .custom(family, fixedSize: pt * Look.textScale).weight(w) }
+        return .ui(size: pt, weight: w)
     }
 
     private func inline(_ s: String) -> Text {

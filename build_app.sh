@@ -20,6 +20,9 @@ if [ "${MSTICK_EDITION:-}" = test ]; then BUNDLE_ID=fr.stephan.mstick.test; APP=
 if [ -f "$TOOLS/DESIGN/Socle/swift/Socle.swift" ]; then
     cp "$TOOLS/DESIGN/Socle/swift/Socle.swift" Sources/mSTICK/Socle.swift
 fi
+for f in InterfaceZoom.swift TitleBand.swift; do
+    [ -f "$TOOLS/DESIGN/Socle/swift/$f" ] && cp "$TOOLS/DESIGN/Socle/swift/$f" "Sources/mSTICK/$f"
+done
 # Modules communs de mise à jour automatique.
 for f in Updater.swift UpdaterView.swift; do
     [ -f "$TOOLS/MAC/_TOOLS/shared/$f" ] && cp "$TOOLS/MAC/_TOOLS/shared/$f" "Sources/mSTICK/$f"
@@ -47,6 +50,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/mSTICK"
 cp assets/mSTICK.icns "$APP/Contents/Resources/"
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
+cp -R assets/fonts "$APP/Contents/Resources/"
 EXTRA=""
 [ "${MSTICK_EDITION:-}" = test ] && EXTRA='<key>SkyrimUpdateAcceptBundleID</key><string>fr.stephan.mstick</string><key>LSEnvironment</key><dict><key>MSTICK_DATA_DIR</key><string>~/Library/Application Support/mSTICK-test</string></dict>'
 cat > "$APP/Contents/Info.plist" <<PLIST

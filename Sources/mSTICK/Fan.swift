@@ -2,7 +2,10 @@ import AppKit
 import SwiftUI
 import mSTICKCore
 
-final class FanPanel: NSPanel { override var canBecomeKey: Bool { true } }
+final class FanPanel: NSPanel {
+    override var canBecomeKey: Bool { true }
+    override var backingScaleFactor: CGFloat { super.backingScaleFactor * Look.zoom }
+}
 
 @MainActor
 final class FanModel: ObservableObject {
@@ -43,7 +46,7 @@ final class FanController: NSObject, NSWindowDelegate {
     func show() {
         model.notes = store.active.sorted { $0.updatedAt > $1.updatedAt }
         model.index = 0
-        let size = NSSize(width: 640, height: 360)
+        let size = NSSize(width: 640 * Look.zoom, height: 360 * Look.zoom)
         let mouse = NSEvent.mouseLocation
         let screen = NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main ?? NSScreen.screens[0]
         let origin = NSPoint(x: screen.visibleFrame.midX - size.width / 2, y: screen.visibleFrame.midY - size.height / 2)
@@ -53,7 +56,7 @@ final class FanController: NSObject, NSWindowDelegate {
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         p.isReleasedWhenClosed = false
         p.delegate = self
-        p.contentView = NSHostingView(rootView: FanView(model: model))
+        p.contentView = NSHostingView(rootView: ZoomRoot { [model] in FanView(model: model) })
         panel = p
         p.alphaValue = 0
         shownAt = Date()
@@ -109,7 +112,7 @@ struct FanView: View {
             RoundedRectangle(cornerRadius: 22).fill(.ultraThinMaterial)
                 .overlay(RoundedRectangle(cornerRadius: 22).stroke(Color.white.opacity(0.12), lineWidth: 0.5))
             if model.notes.isEmpty {
-                Text(L("fan.empty")).socle(Socle.T.body).foregroundStyle(Socle.C.textMuted)
+                Text(L("fan.empty")).txt(Socle.T.body).foregroundStyle(Socle.C.textMuted)
             }
             ZStack {
                 ForEach(Array(model.notes.enumerated()), id: \.element.id) { i, note in
@@ -128,11 +131,11 @@ struct FanView: View {
             VStack {
                 Spacer()
                 HStack {
-                    Text(L("fan.hint")).socle(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
+                    Text(L("fan.hint")).txt(Socle.T.meta).foregroundStyle(Socle.C.textMuted)
                     Spacer()
-                    if !model.notes.isEmpty { Text("\(model.index + 1) / \(model.notes.count)").socle(Socle.T.monoSm).foregroundStyle(Socle.C.textMuted) }
+                    if !model.notes.isEmpty { Text("\(model.index + 1) / \(model.notes.count)").txt(Socle.T.monoSm).foregroundStyle(Socle.C.textMuted) }
                     Button { model.onLibrary() } label: {
-                        Text(L("fan.library")).font(.system(size: 12)).foregroundStyle(Socle.C.accent).padding(.horizontal, 12).frame(height: Socle.M.sizeControl).contentShape(Rectangle())
+                        Text(L("fan.library")).font(.ui(size: 12)).foregroundStyle(Socle.C.accent).padding(.horizontal, 12).frame(height: Socle.M.sizeControl).contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
                 .padding(.horizontal, 18).padding(.bottom, 12)
@@ -150,7 +153,7 @@ private struct FanCard: View {
     var body: some View {
         let t = NoteTheme(color: note.color, dark: dark)
         VStack(spacing: 0) {
-            Text(note.displayTitle(fallback: L("note.untitled"))).font(.system(size: 11, weight: .semibold)).foregroundStyle(t.accent).lineLimit(1)
+            Text(note.displayTitle(fallback: L("note.untitled"))).font(.ui(size: 11, weight: .semibold)).foregroundStyle(t.accent).lineLimit(1)
                 .frame(maxWidth: .infinity).frame(height: NoteMetrics.titleHeight)
             // En surimpression : un texte long ne doit pas pousser le titre hors de la carte.
             Color.clear

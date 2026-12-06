@@ -26,6 +26,7 @@ Desktop notes you can stack, encrypted and always within reach.
 - **Light**: no background polling, one timer at most (the next reminder), nothing kept in memory while the Fan is closed.
 - **Automatic updates** from GitHub releases, signature and notarization verified.
 - **Four languages** (French, English, Spanish, Italian), picked from the system language.
+- **Reading comfort**: highly legible font (Atkinson Hyperlegible Next), text size up to 150%, interface size from 90 to 150% (⌥+ / ⌥− / ⌥0).
 
 ## Requirements and installation
 

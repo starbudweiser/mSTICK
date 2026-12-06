@@ -30,7 +30,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        WindowChrome.scale = Look.zoom
         Socle.apply()
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            guard let step = InterfaceZoom.shortcut(event) else { return event }
+            self?.zoomStep(step); return nil
+        }
         Socle.brand("mSTICK", color: BrandColor.color)
         store.untitled = L("note.untitled")
         installMainMenu()
@@ -39,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notes.onNew = { [weak self] in self?.newNote() }
         store.onExternalChange = { [weak self] _ in self?.notes.refresh(); self?.reminders.reschedule() }
         NotificationCenter.default.addObserver(forName: .prefsChanged, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.applyPrefs() }
+            MainActor.assumeIsolated { self?.applyZoom(); self?.applyPrefs() }
         }
         store.objectWillChange.sink { [weak self] _ in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.notes.refresh(); self?.reminders.reschedule() } }
@@ -205,6 +210,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func menuInstallUpdate() { if case .available(let plan) = updates.state { updates.present(plan) } }
     @objc private func menuAbout() { About.show() }
 
+    // MARK: Taille de l'interface
+
+    private var shownZoom = Prefs.shared.zoom
+    private func zoomStep(_ step: Int) { prefs.zoom = InterfaceZoom.next(from: prefs.zoom, step: step, in: InterfaceZoom.levels) }
+    @objc private func menuZoomIn() { zoomStep(1) }
+    @objc private func menuZoomOut() { zoomStep(-1) }
+    @objc private func menuZoomReset() { zoomStep(0) }
+
+    private func applyZoom() {
+        WindowChrome.scale = Look.zoom
+        About.reset()
+        guard shownZoom != prefs.zoom else { return }
+        let ratio = CGFloat(prefs.zoom / shownZoom)
+        shownZoom = prefs.zoom
+        notes.rescale(ratio); allNotes.rescale(ratio); settings.rescale(ratio)
+    }
+
     // MARK: Menu principal (porte ⌘C, ⌘V, ⌘W… même sans Dock)
 
     private func installMainMenu() {
@@ -223,6 +245,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let windowItem = NSMenuItem(); let window = NSMenu(title: L("menu.window"))
         window.addItem(withTitle: L("menu.close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         windowItem.submenu = window; main.addItem(windowItem)
+        let viewItem = NSMenuItem(); let view = NSMenu(title: L("menu.view"))
+        InterfaceZoom.addMenuItems(to: view, titles: (L("menu.zoomIn"), L("menu.zoomOut"), L("menu.zoomReset")), target: self,
+                                   actions: (#selector(menuZoomIn), #selector(menuZoomOut), #selector(menuZoomReset)))
+        viewItem.submenu = view; main.insertItem(viewItem, at: 2)
         NSApp.mainMenu = main
     }
 }

@@ -46,6 +46,10 @@ final class Prefs: ObservableObject {
     @Published var markdownEnabled: Bool { didSet { d.set(markdownEnabled, forKey: "markdownEnabled"); changed() } }
     @Published var markdownPath: String { didSet { d.set(markdownPath, forKey: "markdownPath"); changed() } }
     @Published var autoUpdate: Bool { didSet { d.set(autoUpdate, forKey: "autoUpdate"); changed() } }
+    @Published var legibleFont: Bool { didSet { d.set(legibleFont, forKey: "legibleFont"); applyLook() } }
+    @Published var textSize: Double { didSet { d.set(textSize, forKey: "textSize"); applyLook() } }
+    @Published var zoom: Double { didSet { d.set(zoom, forKey: "zoom"); applyLook() } }
+    private func applyLook() { Look.apply(legible: legibleFont, textScale: textSize, zoom: zoom); changed() }
     @Published var hotkeys: [String: Hotkey] { didSet { d.set(try? JSONEncoder().encode(hotkeys), forKey: "hotkeys"); changed() } }
 
     static let fontSizes = [10, 12, 13, 14, 16, 18, 20, 24]
@@ -70,8 +74,19 @@ final class Prefs: ObservableObject {
         markdownEnabled = bool("markdownEnabled", false)
         markdownPath = d.string(forKey: "markdownPath") ?? ""
         autoUpdate = bool("autoUpdate", true)
+        // essais : MSTICK_LEGIBLE, MSTICK_TEXT et MSTICK_ZOOM valent pour ce lancement
+        let env = ProcessInfo.processInfo.environment
+        legibleFont = env["MSTICK_LEGIBLE"] != nil || d.bool(forKey: "legibleFont")
+        textSize = env["MSTICK_TEXT"].flatMap(Double.init) ?? d.object(forKey: "textSize") as? Double ?? 1
+        zoom = env["MSTICK_ZOOM"].flatMap(Double.init) ?? d.object(forKey: "zoom") as? Double ?? 1
         hotkeys = (d.data(forKey: "hotkeys").flatMap { try? JSONDecoder().decode([String: Hotkey].self, from: $0) }) ?? [:]
+        Look.apply(legible: legibleFont, textScale: textSize, zoom: zoom)
     }
+
+    /// Police des notes : celle de la note, sinon celle des réglages, sinon la très lisible si elle est cochée.
+    func noteFamily(_ own: String?) -> String? { own ?? (defaultFont.isEmpty ? (legibleFont ? Look.family : nil) : defaultFont) }
+    /// Taille du texte des notes à l'écran.
+    var noteSize: CGFloat { CGFloat(fontSize) * CGFloat(textSize) * CGFloat(zoom) }
 
     func hotkey(_ action: HotkeyAction) -> Hotkey? {
         if let custom = hotkeys[action.rawValue] { return custom.keyCode < 0 ? nil : custom }

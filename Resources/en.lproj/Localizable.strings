@@ -99,7 +99,7 @@
 "settings.defaultfont" = "Notes font";
 "settings.folder.choose" = "Choose…";
 "settings.folder.none" = "No folder chosen";
-"settings.fontsize" = "Text size";
+"settings.fontsize" = "Note text size";
 "settings.fullscreen" = "Show over full-screen apps";
 "settings.login" = "Start at login";
 "settings.look" = "Appearance";
@@ -180,3 +180,12 @@
 "menu.selectAll" = "Select All";
 "menu.window" = "Window";
 "menu.close" = "Close";
+"settings.reading" = "Reading";
+"look.legible" = "Highly legible font";
+"look.textSize" = "Text size";
+"look.zoom" = "Interface size";
+"menu.view" = "View";
+"menu.zoomIn" = "Zoom In";
+"menu.zoomOut" = "Zoom Out";
+"menu.zoomReset" = "Actual Size";
+"about.support" = "Support the project";

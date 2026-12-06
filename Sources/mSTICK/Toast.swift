@@ -11,10 +11,14 @@ enum Toast {
         dismiss()
         let view = ToastView(message: message, action: action) { perform(); dismiss() }
         let host = NSHostingView(rootView: view)
-        host.frame.size = host.fittingSize
-        let p = NSPanel(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.borderless, .nonactivatingPanel],
+        let natural = host.fittingSize
+        host.frame.size = natural
+        let zoomed = ZoomView(host, zoom: 1)
+        zoomed.zoom = Look.zoom
+        zoomed.setFrameSize(NSSize(width: natural.width * Look.zoom, height: natural.height * Look.zoom))
+        let p = NSPanel(contentRect: NSRect(origin: .zero, size: zoomed.frame.size), styleMask: [.borderless, .nonactivatingPanel],
                         backing: .buffered, defer: false)
-        p.contentView = host
+        p.contentView = zoomed
         p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = true
         p.level = .statusBar
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
@@ -40,7 +44,7 @@ private struct ToastView: View {
     let message: String, action: String, perform: () -> Void
     var body: some View {
         HStack(spacing: Socle.M.space3) {
-            Text(message).socle(Socle.T.body).foregroundStyle(Socle.C.text)
+            Text(message).txt(Socle.T.body).foregroundStyle(Socle.C.text)
             Button(action, action: perform).buttonStyle(SocleButtonStyle(.action, height: Socle.M.sizeControl)).fixedSize()
         }
         .padding(.horizontal, Socle.M.space4).padding(.vertical, Socle.M.space3)

@@ -16,7 +16,7 @@ enum About {
 
     private static func label(_ text: String, size: CGFloat = 12, bold: Bool = false, secondary: Bool = false) -> NSTextField {
         let field = NSTextField(wrappingLabelWithString: text)
-        field.font = bold ? NSFont.boldSystemFont(ofSize: size) : NSFont.systemFont(ofSize: size)
+        field.font = Look.ns(size, bold: bold)
         field.textColor = secondary ? .secondaryLabelColor : .labelColor
         field.alignment = .center
         field.preferredMaxLayoutWidth = textWidth
@@ -33,6 +33,19 @@ enum About {
         field.attributedStringValue = text
         return field
     }
+
+    /// Dernière ligne : « ♥ Soutenir le projet » (GitHub Sponsors), facultatif.
+    private static func support() -> NSButton {
+        let button = NSButton(title: "", target: LinkTarget.shared, action: #selector(LinkTarget.support))
+        button.isBordered = false
+        button.attributedTitle = NSAttributedString(string: "♥ " + L("about.support"), attributes: [
+            .font: Look.ns(12), .foregroundColor: NSColor.labelColor, .underlineStyle: NSUnderlineStyle.single.rawValue])
+        button.heightAnchor.constraint(greaterThanOrEqualToConstant: 28).isActive = true
+        return button
+    }
+
+    /// Referme la fenêtre pour qu'elle soit refaite à la nouvelle police ou taille.
+    static func reset() { window?.close(); window = nil }
 
     static func makeWindow() -> NSWindow {
         let info = Bundle.main.infoDictionary ?? [:]
@@ -55,6 +68,7 @@ enum About {
             label(L("about.license")),
             label(L("about.disclaimer"), secondary: true),
             label(L("about.credit"), secondary: true),
+            support(),
         ]
         let stack = NSStackView(views: views)
         stack.orientation = .vertical
@@ -78,10 +92,20 @@ enum About {
             stack.trailingAnchor.constraint(equalTo: content.trailingAnchor),
             stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
         ])
-        window.contentView = content
         content.layoutSubtreeIfNeeded()
         content.layoutSubtreeIfNeeded() // les textes à la ligne ne connaissent leur hauteur qu'après une première passe
-        window.setContentSize(content.fittingSize)
+        let natural = content.fittingSize
+        content.frame.size = natural
+        let zoomed = ZoomView(content, zoom: 1)
+        zoomed.zoom = Look.zoom
+        zoomed.frame.size = NSSize(width: natural.width * Look.zoom, height: natural.height * Look.zoom)
+        window.contentView = zoomed
+        window.setContentSize(zoomed.frame.size)
         return window
     }
+}
+
+private final class LinkTarget: NSObject {
+    @MainActor static let shared = LinkTarget()
+    @objc func support() { NSWorkspace.shared.open(URL(string: "https://github.com/sponsors/starbudweiser")!) }
 }

@@ -4,9 +4,9 @@ import mSTICKCore
 
 enum NoteMetrics {
     /// Hauteur de la barre de titre : c'est aussi celle d'une note repliée dans une pile.
-    static let titleHeight: CGFloat = 34
+    static var titleHeight: CGFloat { 34 * Look.zoom }
     /// Largeur cliquable des boutons de la barre de titre.
-    static let buttonWidth: CGFloat = 34
+    static var buttonWidth: CGFloat { 34 * Look.zoom }
     static let corner: CGFloat = 12
 }
 
@@ -82,7 +82,7 @@ struct NoteView: View {
             titleBar(t)
             if !vm.collapsed {
                 if vm.editing {
-                    NoteEditor(text: note.body, family: note.font ?? (prefs.defaultFont.isEmpty ? nil : prefs.defaultFont), size: CGFloat(prefs.fontSize),
+                    NoteEditor(text: note.body, family: prefs.noteFamily(note.font), size: prefs.noteSize,
                                tone: t.textNS, accent: t.accentNS, smartCalc: prefs.smartCalc, slash: prefs.slashCommands, reminders: prefs.reminders,
                                onChange: { text in store.update(vm.id) { $0.body = text; if let r = $0.reminders { let keep = r.filter { text.contains($0.label) }; $0.reminders = keep.isEmpty ? nil : keep } } },
                                onCancel: { vm.onClose() },
@@ -94,7 +94,7 @@ struct NoteView: View {
                                })
                 } else {
                     ScrollView {
-                        MarkdownPreview(text: note.body, size: CGFloat(prefs.fontSize), family: note.font ?? (prefs.defaultFont.isEmpty ? nil : prefs.defaultFont),
+                        MarkdownPreview(text: note.body, size: CGFloat(prefs.fontSize) * Look.zoom, family: note.font ?? (prefs.defaultFont.isEmpty ? nil : prefs.defaultFont),
                                         strong: t.text, ink: t.text, muted: t.text.opacity(0.6), tint: t.accent, line: t.text.opacity(0.25))
                             .padding(.horizontal, 12).padding(.vertical, 8)
                     }
@@ -117,13 +117,13 @@ struct NoteView: View {
         let empty = note.title.trimmingCharacters(in: .whitespaces).isEmpty && note.displayTitle(fallback: "") .isEmpty
         let closeButton = CloseButton(style: prefs.closeStyle, color: t.accent) { vm.onClose() }
         let gear = Button { options = true } label: {
-            Image(systemName: "ellipsis").font(.system(size: 11, weight: .bold)).foregroundStyle(t.accent.opacity(0.75)).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
+            Image(systemName: "ellipsis").font(.system(size: 11 * Look.zoom, weight: .bold)).foregroundStyle(t.accent.opacity(0.75)).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
         }
         .buttonStyle(.plain).help(L("note.options"))
         .opacity(chromeVisible || vm.collapsed ? 1 : 0)
         .popover(isPresented: $options, arrowEdge: .bottom) { optionsView }
         let modeButton = Button { vm.focusPending = !vm.editing; vm.editing.toggle() } label: {
-            Image(systemName: vm.editing ? "eye" : "pencil").font(.system(size: 10, weight: .bold)).foregroundStyle(t.accent.opacity(0.75)).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
+            Image(systemName: vm.editing ? "eye" : "pencil").font(.system(size: 10 * Look.zoom, weight: .bold)).foregroundStyle(t.accent.opacity(0.75)).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
         }
         .buttonStyle(.plain).help(L(vm.editing ? "note.mode.render" : "note.mode.edit"))
         .opacity(chromeVisible && !vm.collapsed ? 1 : 0)
@@ -139,7 +139,7 @@ struct NoteView: View {
                     Text(title).lineLimit(1).opacity(empty ? 0.55 : 1)
                 }
             }
-            .font(.system(size: 11, weight: .semibold)).tracking(0.2).foregroundStyle(t.accent).padding(.horizontal, 2 * NoteMetrics.buttonWidth + 4)
+            .font(.ui(size: 11 * Look.zoom, weight: .semibold)).tracking(0.2).foregroundStyle(t.accent).padding(.horizontal, 2 * NoteMetrics.buttonWidth + 4)
             HStack(spacing: 0) {
                 if prefs.closeLeft { closeButton; Spacer(minLength: 0); modeButton; gear } else { gear; modeButton; Spacer(minLength: 0); closeButton }
             }
@@ -157,7 +157,7 @@ struct NoteView: View {
     private func toolbar(_ t: NoteTheme) -> some View {
         HStack(spacing: 0) {
             Button { withAnimation(.easeOut(duration: 0.15)) { vm.showFormat.toggle() } } label: {
-                Text("Aa").font(.system(size: 12, weight: .bold)).foregroundStyle(t.text).frame(minWidth: 20, maxWidth: 34).frame(height: 30)
+                Text("Aa").font(.ui(size: 12 * Look.zoom, weight: .bold)).foregroundStyle(t.text).frame(minWidth: 20, maxWidth: 34 * Look.zoom).frame(minHeight: 30 * Look.zoom)
                     .background(vm.showFormat ? t.text.opacity(0.14) : .clear).clipShape(RoundedRectangle(cornerRadius: 5)).contentShape(Rectangle())
             }
             .buttonStyle(.plain).help(L("note.format"))
@@ -175,12 +175,12 @@ struct NoteView: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 4).padding(.vertical, 2)
-        .background(WindowDragArea())
+        .background(NoteDragArea())
     }
 
     private func formatButton(_ t: NoteTheme, _ symbol: String, _ help: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 11, weight: .semibold)).foregroundStyle(t.text).frame(minWidth: 18, maxWidth: 30).frame(height: 30).contentShape(Rectangle())
+            Image(systemName: symbol).font(.system(size: 11 * Look.zoom, weight: .semibold)).foregroundStyle(t.text).frame(minWidth: 18, maxWidth: 30 * Look.zoom).frame(height: 30 * Look.zoom).contentShape(Rectangle())
         }
         .buttonStyle(.plain).help(help)
     }
@@ -191,7 +191,7 @@ struct NoteView: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 Image(systemName: symbol).frame(width: 16)
-                Text(L(key)).socle(Socle.T.body)
+                Text(L(key)).txt(Socle.T.body)
                 Spacer(minLength: 0)
                 if on { Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(Socle.C.accent) }
             }
@@ -202,7 +202,7 @@ struct NoteView: View {
 
     private var optionsView: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(L("note.color")).socle(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
+            Text(L("note.color")).txt(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(28), spacing: 0), count: 8), spacing: 0) {
                 ForEach(prefs.allColors, id: \.self) { id in
                     Button { store.update(vm.id) { $0.color = id } } label: {
@@ -213,7 +213,7 @@ struct NoteView: View {
                     .buttonStyle(.plain)
                 }
             }
-            Text(L("note.font")).socle(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
+            Text(L("note.font")).txt(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
             Picker("", selection: Binding(get: { note.font ?? "" }, set: { f in store.update(vm.id) { $0.font = f.isEmpty ? nil : f } })) {
                 Text(L("note.font.system")).tag("")
                 ForEach(fontChoices.filter { NSFontManager.shared.availableFontFamilies.contains($0) }, id: \.self) { Text($0).tag($0) }
@@ -225,26 +225,26 @@ struct NoteView: View {
             checkRow("note.desktops", "rectangle.on.rectangle", note.allDesktops == true) { store.update(vm.id) { $0.allDesktops = ($0.allDesktops == true) ? nil : true } }
             if vm.inStack {
                 Divider()
-                Text(L("stack.title")).socle(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
+                Text(L("stack.title")).txt(Socle.T.eyebrow).foregroundStyle(Socle.C.textMuted)
                 HStack(spacing: 14) {
                     Button { vm.onColorStack(.spectrum) } label: { Text(L("stack.spectrum")).frame(minHeight: 28).contentShape(Rectangle()) }
                     Button { vm.onColorStack(.unique) } label: { Text(L("stack.unique")).frame(minHeight: 28).contentShape(Rectangle()) }
                     Button { vm.onColorStack(.same) } label: { Text(L("stack.same")).frame(minHeight: 28).contentShape(Rectangle()) }
-                }.buttonStyle(.link).font(.system(size: 11))
+                }.buttonStyle(.link).font(.ui(size: 11))
                 checkRow("stack.remove", "rectangle.badge.minus", false) { options = false; vm.onRemoveFromStack() }
                 checkRow("stack.unstack", "rectangle.expand.vertical", false) { options = false; vm.onUnstack() }
                 checkRow("stack.close", "xmark.rectangle", false) { options = false; vm.onCloseStack() }
             }
             Divider()
             Button { options = false; store.setArchived([vm.id], !note.archived); vm.onClose() } label: {
-                Label(L(note.archived ? "note.unarchive" : "note.archive"), systemImage: note.archived ? "tray.and.arrow.up" : "archivebox").socle(Socle.T.body).frame(maxWidth: .infinity, minHeight: 30, alignment: .leading).contentShape(Rectangle())
+                Label(L(note.archived ? "note.unarchive" : "note.archive"), systemImage: note.archived ? "tray.and.arrow.up" : "archivebox").txt(Socle.T.body).frame(maxWidth: .infinity, minHeight: 30, alignment: .leading).contentShape(Rectangle())
             }.buttonStyle(.plain)
             Button { options = false; vm.onDelete() } label: {
-                Label(L("note.delete"), systemImage: "trash").socle(Socle.T.body).foregroundStyle(Socle.C.danger).frame(maxWidth: .infinity, minHeight: 30, alignment: .leading).contentShape(Rectangle())
+                Label(L("note.delete"), systemImage: "trash").txt(Socle.T.body).foregroundStyle(Socle.C.danger).frame(maxWidth: .infinity, minHeight: 30, alignment: .leading).contentShape(Rectangle())
             }.buttonStyle(.plain)
         }
         .padding(14)
-        .frame(width: 252, alignment: .leading)
+        .frame(width: 252 * max(1, Look.textScale * 0.9), alignment: .leading)
     }
 }
 
@@ -291,7 +291,7 @@ struct CloseButton: View {
     @State private var hover = false
     var body: some View {
         Button(action: action) {
-            CloseGlyph(style: style, color: color).opacity(hover ? 1 : 0.6).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
+            CloseGlyph(style: style, color: color, size: 11 * Look.zoom).opacity(hover ? 1 : 0.6).frame(width: NoteMetrics.buttonWidth, height: NoteMetrics.titleHeight).contentShape(Rectangle())
         }
         .buttonStyle(.plain).onHover { hover = $0 }.help(L("note.close"))
     }
@@ -341,6 +341,6 @@ struct WindowDrag: ViewModifier {
 extension View { func windowDrag() -> some View { modifier(WindowDrag()) } }
 
 /// Fond qui déplace la fenêtre (espaces vides d'une barre).
-struct WindowDragArea: View {
+struct NoteDragArea: View {
     var body: some View { Color.clear.windowDrag() }
 }

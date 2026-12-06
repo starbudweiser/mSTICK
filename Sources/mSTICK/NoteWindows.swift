@@ -72,7 +72,8 @@ final class NoteWindows: NSObject, NSWindowDelegate {
         vm.onCloseStack = { [weak self] in self?.closeStack(id) }
         vm.onColorStack = { [weak self] mode in self?.colorStack(id, mode) }
         vm.onCommand = { [weak self] cmd in self?.command(id, cmd) }
-        let host = FirstMouseHostingView(rootView: NoteView(vm: vm, store: store))
+        let store = store
+        let host = FirstMouseHostingView(rootView: LookRoot { NoteView(vm: vm, store: store) })
         host.wantsLayer = true
         host.layer?.cornerRadius = NoteMetrics.corner
         host.layer?.masksToBounds = true
@@ -119,6 +120,19 @@ final class NoteWindows: NSObject, NSWindowDelegate {
         behavior.insert(note?.allDesktops == true ? .canJoinAllSpaces : .moveToActiveSpace)
         panel.collectionBehavior = behavior
         panel.appearance = switch prefs.appearance { case .dark: NSAppearance(named: .darkAqua); case .light: NSAppearance(named: .aqua); case .auto: nil }
+    }
+
+    /// La taille de l'interface a changé : chaque note grandit ou rétrécit, coin haut gauche fixe.
+    func rescale(_ ratio: CGFloat) {
+        applying = true
+        for (id, panel) in panels where stackIndex(of: id) == nil { panel.scaleFrame(by: ratio); remember(id, panel.frame) }
+        applying = false
+        for i in stacks.indices {
+            stacks[i].width = (stacks[i].width * ratio).rounded()
+            stacks[i].bodyHeight = (stacks[i].bodyHeight * ratio).rounded()
+            layout(i)
+        }
+        scheduleSave()
     }
 
     /// Met à jour ce qui dépend de la note (niveau, bureaux, apparence) ; appelé quand le magasin ou les réglages changent.

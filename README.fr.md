@@ -19,6 +19,7 @@ Notes de bureau empilables, chiffrées et toujours à portée de main. Version p
 - **Chiffrement** AES-GCM, clé dans le Trousseau. Aucun compte, aucun serveur, aucune télémétrie.
 - **Synchronisation** facultative entre Mac par un dossier (iCloud Drive par défaut).
 - **Raccourcis globaux** modifiables (nouvelle note ⌥⌘N, Fan ⌥F, Peek ⌥`, Bibliothèque ⌥⌘L), mise à jour automatique, quatre langues.
+- **Confort de lecture** : police très lisible (Atkinson Hyperlegible Next), texte jusqu'à 150 %, interface de 90 à 150 % (⌥+ / ⌥− / ⌥0).
 
 Configuration requise : macOS 14 ou plus, Apple Silicon. Installation : télécharger `mSTICK.zip` depuis la page Releases, le dézipper et déplacer mSTICK.app dans Applications (signée, notarisée, mise à jour automatique).
 
