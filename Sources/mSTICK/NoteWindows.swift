@@ -208,6 +208,8 @@ final class NoteWindows: NSObject, NSWindowDelegate {
         let shift = mods.contains(.shift)
         switch (key, event.keyCode, shift) {
         case (_, 51, true): deleteWithUndo(id)
+        case (_, 30, false): switchNote(from: id, by: 1)     // ⌘]
+        case (_, 33, false): switchNote(from: id, by: -1)    // ⌘[
         case ("w", _, false): close(id)
         case ("n", _, false): onNew()
         case (".", _, false), (_, 47, false): cycleColor(id)
@@ -221,6 +223,13 @@ final class NoteWindows: NSObject, NSWindowDelegate {
         default: return false
         }
         return true
+    }
+
+    /// Passe à la note active suivante ou précédente, en l'ouvrant au besoin.
+    private func switchNote(from id: UUID, by step: Int) {
+        let ids = store.active.map(\.id)
+        guard ids.count > 1, let i = ids.firstIndex(of: id) else { return }
+        open(ids[(i + step + ids.count) % ids.count])
     }
 
     // MARK: Peek : la dernière note passe au-dessus de tout, une seconde pression la range
