@@ -1,0 +1,124 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>mSTICK · Présentation / Overview</title><style>
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #fff; color: #26231e; font: 11.6pt/1.55 -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, sans-serif; }
+:root { --paper: #f6f2ea; --ink: #26231e; --ink2: #4f493f; --line: #ddd5c8; --accent: #d29a00; --dark: #131316; --card: #fffdf9; }
+.serif { font-family: "Iowan Old Style", "Palatino", "Hoefler Text", Georgia, serif; }
+.m { color: var(--accent); }
+.nm { text-transform: none; white-space: nowrap; }
+.side { display: flex; gap: 6mm; align-items: flex-start; }
+.side > .shot { flex: none; }
+.ident { display: flex; gap: 5mm; align-items: center; margin: 0 0 10px; }
+.ident img { width: 16mm; height: 16mm; }
+.page { position: relative; width: 297mm; height: 210mm; overflow: hidden; page-break-after: always; break-after: page; background: var(--paper); padding: 16mm 15mm 14mm 15mm; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.rh { position: absolute; left: 15mm; right: 15mm; top: 7mm; display: flex; justify-content: space-between; font-size: 7.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.rf { position: absolute; left: 15mm; right: 15mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--ink2); }
+.rf b { color: var(--ink); }
+.bi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; position: relative; }
+.bi::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: .5pt solid var(--line); }
+.bi > .col { min-width: 0; }
+.tag { display: inline-block; font-size: 7.4pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); margin-bottom: 3px; }
+.kick { font-size: 8.4pt; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+h1, h2, h3, h4 { font-family: "Iowan Old Style", "Palatino", Georgia, serif; font-weight: 600; line-height: 1.12; margin: 0; letter-spacing: -.005em; }
+h2 { font-size: 25pt; margin-bottom: 8px; }
+h3 { font-size: 15.5pt; margin: 12px 0 5px; }
+h4 { font-size: 12pt; margin: 9px 0 3px; font-family: -apple-system, "SF Pro Text", Helvetica, sans-serif; font-weight: 700; }
+p { margin: 0 0 8px; }
+.lead { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 14.5pt; line-height: 1.45; color: #2e2a23; }
+.drop::first-letter { float: left; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 40pt; line-height: .82; padding: 3px 6px 0 0; color: var(--accent); font-weight: 600; }
+ul, ol { margin: 0 0 6px; padding-left: 15px; }
+li { margin: 1.5px 0; }
+code, .mono { font-family: "SF Mono", Menlo, monospace; font-size: 9.6pt; }
+code { background: #ece6da; border-radius: 3px; padding: 0 3px; }
+kbd { font-family: "SF Mono", Menlo, monospace; font-size: 9pt; background: #fff; border: .6pt solid #cfc6b6; border-bottom-width: 1.2pt; border-radius: 3px; padding: 0 4px; }
+pre { background: #1b1b1e; color: #e8e6e3; border-radius: 7px; padding: 8px 10px; font: 9pt/1.45 "SF Mono", Menlo, monospace; white-space: pre-wrap; margin: 4px 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 10.4pt; margin: 4px 0 8px; }
+th { text-align: left; font-weight: 700; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); border-bottom: 1pt solid var(--ink); padding: 3px 6px 3px 0; }
+td { padding: 4.4px 7px 4.4px 0; border-bottom: .5pt solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 600; padding-right: 14px; }
+.note { background: var(--card); border-left: 2.4pt solid var(--accent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 8px 0 10px; font-size: 10.8pt; }
+.note.dark { background: var(--dark); color: #eceae6; border-left-color: #0a84ff; }
+.pull { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 19pt; line-height: 1.22; font-style: italic; color: var(--ink); border-top: 2pt solid var(--accent); padding-top: 8px; margin: 6px 0 10px; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0 8mm; margin: 8px 0 10px; }
+.stat { border-top: 1.4pt solid var(--ink); padding-top: 5px; }
+.stat .v { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 27pt; line-height: 1; font-weight: 600; white-space: nowrap; }
+.stat .v small { font-size: 12pt; color: var(--ink2); font-weight: 400; }
+.stat .l { font-size: 9.6pt; color: var(--ink2); margin-top: 3px; }
+figure { margin: 6px 0 8px; }
+figure img, figure svg { display: block; max-width: 100%; }
+figcaption { font-size: 9pt; color: var(--ink2); font-style: italic; margin-top: 5px; }
+.shot { border-radius: 9px; overflow: hidden; box-shadow: 0 1.2mm 4mm rgba(38,35,30,.22), 0 0 0 .4pt rgba(38,35,30,.25); background: #000; }
+.shot img { width: 100%; }
+.full { grid-column: 1 / -1; }
+.band { position: absolute; left: 0; right: 0; background: var(--dark); color: #fff; }
+.card { background: var(--card); border: .5pt solid var(--line); border-radius: 9px; padding: 8px 10px; }
+.card h4 { margin-top: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 8px; }
+.sw { border-radius: 8px; padding: 8px 8px 6px; font-size: 8.6pt; border: .5pt solid rgba(0,0,0,.12); }
+.sw b { display: block; font-size: 10pt; }
+.pillx { display: inline-block; border-radius: 99px; background: #ece6da; padding: 1px 9px; font-size: 8pt; font-weight: 600; }
+.mk { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 9.6pt; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 1.4pt #fff; }
+.legend { counter-reset: lg; list-style: none; padding: 0; margin: 0; font-size: 10.4pt; }
+.legend li { position: relative; padding-left: 22px; margin: 4px 0; }
+.legend li::before { counter-increment: lg; content: counter(lg); position: absolute; left: 0; top: 1px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 8.6pt; font-weight: 700; line-height: 15px; text-align: center; }
+
+/* couverture */
+.cover { padding: 0; background: var(--paper); }
+.cover .art { position: absolute; left: 127mm; top: 0; width: 170mm; height: 210mm; object-fit: cover; }
+.cover .plate { position: absolute; left: 15mm; top: 15mm; bottom: 15mm; width: 100mm; padding: 10mm 0 0; display: flex; flex-direction: column; }
+.cover h1 { font-size: 60pt; letter-spacing: -.02em; line-height: 1; margin: 6px 0 8px; }
+.cover .kind { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 22pt; font-style: italic; line-height: 1.18; margin-bottom: 10px; }
+.cover .sub p { font-size: 11.6pt; color: #3a352d; margin-bottom: 5px; }
+.cover .meta { margin-top: auto; font-size: 8.8pt; color: var(--ink2); border-top: .6pt solid var(--line); padding-top: 6px; }
+.cover .meta b { color: var(--ink); }
+
+/* ouverture de chapitre */
+.opener { padding: 0; }
+.opener .art { position: absolute; left: 0; top: 0; width: 112mm; height: 210mm; object-fit: cover; }
+.opener .txt { position: absolute; left: 126mm; right: 15mm; top: 34mm; bottom: 14mm; }
+.opener .num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 96pt; line-height: .85; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.opener.right .art { left: auto; right: 0; }
+.opener .one { min-width: 0; }
+.opener.right .txt { left: 15mm; right: 126mm; }
+
+/* sommaire */
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; }
+.toc .it { display: grid; grid-template-columns: 17mm 1fr auto; align-items: baseline; padding: 4.4px 0; border-bottom: .5pt solid var(--line); }
+.toc .it .n { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 17pt; color: var(--accent); }
+.toc .it .t { font-size: 11.4pt; font-weight: 600; }
+.toc .it .p { font-size: 9.6pt; color: var(--ink2); }
+.dark-page { background: var(--dark); color: #eceae6; }
+.dark-page .rh, .dark-page .rf { color: #8d8a85; }
+.dark-page .rf b { color: #fff; }
+.dark-page h2, .dark-page h3 { color: #fff; }
+.dark-page td { border-color: #2e2e33; }
+.dark-page th { color: #9a978f; border-color: #55534e; }
+</style></head><body>
+<section class="page cover"><img class="art" src="../img/cover-presentation.jpg" alt="">
+<div class="plate"><div class="kick">DESKTOP MAC TOOLKIT</div><h1><span class="nm"><span class="m">m</span>STICK</span></h1>
+<div class="kind">Présentation<br><span style="color:#5f594d">Overview</span></div>
+<div class="sub"><p>Des notes posées sur le bureau du Mac, empilables, chiffrées sur le disque et rappelées d'une touche.</p><p style="color:#4f493f">Notes that sit on your Mac desktop, stack together, stay encrypted on disk and come back with one key.</p></div>
+<div class="meta"><b>Version 1.1.5</b> · 24 décembre 2026 · December 24, 2026<br>Starbudweiser &amp; Claude Code (Anthropic) · MIT · github.com/starbudweiser/mSTICK</div></div></section>
+<section class="page "><div class="kick">Sommaire · Contents</div><h2>Sommaire <span style="color:#5f594d;font-style:italic">/ Contents</span></h2><div class="toc" style="margin-top:10px"><div class="it"><span class="n">1</span><span class="t">Pourquoi <span class="nm"><span class="m">m</span>STICK</span><br><span style="font-weight:400;color:#5f594d">Why <span class="nm"><span class="m">m</span>STICK</span></span></span><span class="p">3</span></div><div class="it"><span class="n">2</span><span class="t">Comment ça marche<br><span style="font-weight:400;color:#5f594d">How it works</span></span><span class="p">6</span></div><div class="it"><span class="n">3</span><span class="t">En bref<br><span style="font-weight:400;color:#5f594d">At a glance</span></span><span class="p">8</span></div><div class="it"><span class="n">4</span><span class="t">Licence et soutien<br><span style="font-weight:400;color:#5f594d">License and support</span></span><span class="p">10</span></div></div><div style="margin-top:10mm;height:78mm;border-radius:10px;background:#e9d5ba url(../img/toc-presentation.jpg) center/contain no-repeat"></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.1.5</span><b>2</b></div></section>
+<section class="page opener"><img class="art" src="../img/why.jpg" alt="">
+<div class="txt"><div class="num">1</div><div class="one"><div class="col">
+<div class="kick">Présentation · Overview</div><h2 style="font-size:30pt">Pourquoi <span class="nm"><span class="m">m</span>STICK</span></h2><h2 style="font-size:20pt;color:#5f594d;font-style:italic;margin-bottom:12px">Why <span class="nm"><span class="m">m</span>STICK</span></h2>
+<p class="lead">Un numéro à recopier, trois courses, un calcul : ces bouts de texte doivent rester sous les yeux sans ouvrir une grosse appli.</p><p class="lead" style="color:#5f594d">A number to copy, three errands, a quick sum: these scraps need to stay in sight without opening a large app.</p></div></div></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">m</span>STICK</span> · Présentation · Overview</span><span>Présentation · Overview</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Présentation · Overview</div><h2>Ce que fait <span class="nm"><span class="m">m</span>STICK</span></h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">What <span class="nm"><span class="m">m</span>STICK</span> does</h2></div></div><div class="bi "><div class="col" lang="fr"><div class="grid2"><div class="card"><h4 style="margin-top:0">De vraies fenêtres</h4><p style="margin:0">Chaque note est une fenêtre posée où vous voulez. Elle peut flotter au-dessus des autres, rester collée au bureau ou suivre sur tous les bureaux.</p></div><div class="card"><h4 style="margin-top:0">Markdown et calculs</h4><p style="margin:0">Titres, cases à cocher, tableaux et liens sont mis en forme. Smart Calc affiche le résultat de vos calculs à côté de la ligne.</p></div><div class="card"><h4 style="margin-top:0">Piles, Fan et Peek</h4><p style="margin:0">Empilez des notes, feuilletez-les comme des cartes avec ⌥F, ou sortez la dernière avec un seul raccourci.</p></div><div class="card"><h4 style="margin-top:0">Chiffré, sans compte</h4><p style="margin:0">Les notes sont chiffrées en AES-GCM sur le Mac. Aucun compte, aucun serveur, aucune télémétrie.</p></div></div></div><div class="col" lang="en"><div class="grid2"><div class="card"><h4 style="margin-top:0">Real windows</h4><p style="margin:0">Each note is a window you put where you like. It can float above others, stay glued to the desktop or follow you across desktops.</p></div><div class="card"><h4 style="margin-top:0">Markdown and sums</h4><p style="margin:0">Headings, checkboxes, tables and links are formatted. Smart Calc shows the result of your sums beside the line.</p></div><div class="card"><h4 style="margin-top:0">Stacks, Fan and Peek</h4><p style="margin:0">Stack notes, flip through them like cards with ⌥F, or pull up the last one with a single shortcut.</p></div><div class="card"><h4 style="margin-top:0">Encrypted, no account</h4><p style="margin:0">Notes are encrypted with AES-GCM on your Mac. No account, no server, no telemetry.</p></div></div></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.1.5</span><b>4</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">m</span>STICK</span> · Présentation · Overview</span><span>Aperçu · At work</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Aperçu · At work</div><h2>Une note et une pile</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">A note and a stack</h2></div></div><div class="bi "><div class="col" lang="fr"><span class="tag">Français</span><div style="display:flex;gap:5mm;align-items:flex-start"><div style="width:60mm"><img style="width:100%" src="../img/note-fr.png"></div><div style="width:60mm"><img style="width:100%" src="../img/pile-fr.png"></div></div></div><div class="col" lang="en"><span class="tag">English</span><div style="display:flex;gap:5mm;align-items:flex-start"><div style="width:60mm"><img style="width:100%" src="../img/note-en.png"></div><div style="width:60mm"><img style="width:100%" src="../img/pile-en.png"></div></div></div></div><div class="bi "><div class="col" lang="fr"><p class="">À gauche, une note de courses avec cases à cocher et tableau. À droite, trois notes empilées : deux barres de titre et la note ouverte dessous.</p></div><div class="col" lang="en"><p class="">On the left, a shopping note with checkboxes and a table. On the right, three stacked notes: two title bars with the open note below.</p></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.1.5</span><b>5</b></div></section>
+<section class="page opener right"><img class="art" src="../img/notes.jpg" alt="">
+<div class="txt"><div class="num">2</div><div class="one"><div class="col">
+<div class="kick">Fonctionnement · How it works</div><h2 style="font-size:30pt">Comment ça marche</h2><h2 style="font-size:20pt;color:#5f594d;font-style:italic;margin-bottom:12px">How it works</h2>
+<p class="lead">Une icône dans la barre des menus, des raccourcis globaux et des notes qui reviennent à leur place.</p><p class="lead" style="color:#5f594d">A menu bar icon, global shortcuts and notes that come back where you left them.</p></div></div></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">m</span>STICK</span> · Présentation · Overview</span><span>Fonctionnement · How it works</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Fonctionnement · How it works</div><h2>En quatre étapes</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">In four steps</h2></div></div><div class="bi "><div class="col" lang="fr"><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">1</span><div><b>Créer une note.</b> ⌥⌘N depuis n'importe quelle appli, ou « Nouvelle note » dans le menu de la barre.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">2</span><div><b>Écrire.</b> Tapez du Markdown, ou tapez « / » pour choisir une liste, un tableau, la date ou un rappel.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">3</span><div><b>Ranger.</b> Déposez une note sur une autre pour les empiler, ou archivez celle qui ne sert plus.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">4</span><div><b>Retrouver.</b> Fan (⌥F) pour feuilleter, Bibliothèque (⌥⌘L) pour chercher dans tous les titres et textes.</div></div></div><div class="col" lang="en"><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">1</span><div><b>Create a note.</b> ⌥⌘N from any app, or New note in the menu bar menu.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">2</span><div><b>Write.</b> Type Markdown, or type “/” to pick a checklist, a table, the date or a reminder.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">3</span><div><b>Tidy up.</b> Drop one note onto another to stack them, or archive the one you no longer need.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">4</span><div><b>Find again.</b> Fan (⌥F) to flip through, Library (⌥⌘L) to search every title and text.</div></div></div></div><div class="bi "><div class="col" lang="fr"><span class="tag">Français</span><div style="width:104mm;margin-top:4px"><img style="width:100%" src="../img/fan-fr.png"></div></div><div class="col" lang="en"><span class="tag">English</span><div style="width:104mm;margin-top:4px"><img style="width:100%" src="../img/fan-en.png"></div></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.1.5</span><b>7</b></div></section>
+<section class="page opener"><img class="art" src="../img/safe.jpg" alt="">
+<div class="txt"><div class="num">3</div><div class="one"><div class="col">
+<div class="kick">En bref · At a glance</div><h2 style="font-size:30pt">En bref</h2><h2 style="font-size:20pt;color:#5f594d;font-style:italic;margin-bottom:12px">At a glance</h2>
+<p class="lead">La fiche technique et les limites connues.</p><p class="lead" style="color:#5f594d">Technical facts and known limits.</p></div></div></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">m</span>STICK</span> · Présentation · Overview</span><span>En bref · At a glance</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">En bref · At a glance</div><h2>Fiche technique</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">Facts and limits</h2></div></div><div class="bi "><div class="col" lang="fr"><table><tr><th>Sujet</th><th>Détail</th></tr><tr><td>Version</td><td>1.1.5, licence MIT</td></tr><tr><td>Système</td><td>macOS 14 ou plus, Apple Silicon</td></tr><tr><td>Langues</td><td>français, anglais, espagnol, italien</td></tr><tr><td>Stockage</td><td>un fichier chiffré par note, clé dans le Trousseau</td></tr><tr><td>Synchronisation</td><td>facultative, par un dossier (iCloud Drive par défaut), fichiers en clair</td></tr><tr><td>Réseau</td><td>recherche des mises à jour sur GitHub</td></tr></table></div><div class="col" lang="en"><table><tr><th>Topic</th><th>Detail</th></tr><tr><td>Version</td><td>1.1.5, MIT license</td></tr><tr><td>System</td><td>macOS 14 or later, Apple Silicon</td></tr><tr><td>Languages</td><td>French, English, Spanish, Italian</td></tr><tr><td>Storage</td><td>one encrypted file per note, key in the Keychain</td></tr><tr><td>Sync</td><td>optional, through a folder (iCloud Drive by default), files not encrypted</td></tr><tr><td>Network</td><td>update checks on GitHub</td></tr></table></div></div><div class="bi "><div class="col" lang="fr"><h3>Ce que <span class="nm"><span class="m">m</span>STICK</span> ne fait pas</h3></div><div class="col" lang="en"><h3>What <span class="nm"><span class="m">m</span>STICK</span> does not do</h3></div></div><div class="bi "><div class="col" lang="fr"><ul><li>Pas d'image dans les notes.</li><li>Pas de rappels récurrents.</li><li>Pas de dossiers ni de verrouillage par Touch ID.</li></ul></div><div class="col" lang="en"><ul><li>No images inside notes.</li><li>No recurring reminders.</li><li>No folders and no Touch ID lock.</li></ul></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.1.5</span><b>9</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">m</span>STICK</span> · Présentation · Overview</span><span>Licence · License</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Licence et soutien · License and support</div><h2>Libre et gratuit</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">Free and open source</h2></div></div><div class="bi "><div class="col" lang="fr"><div class="ident"><img src="../../assets/mSTICK.png" alt=""><div class="lead" style="font-size:13pt"><span class="nm"><span class="m">m</span>STICK</span> fait partie du DESKTOP MAC TOOLKIT.</div></div></div><div class="col" lang="en"><div class="ident"><img src="../../assets/mSTICK.png" alt=""><div class="lead" style="font-size:13pt"><span class="nm"><span class="m">m</span>STICK</span> is part of the DESKTOP MAC TOOLKIT.</div></div></div></div><div class="bi "><div class="col" lang="fr"><span class="tag">Français</span><p class=""><span class="nm"><span class="m">m</span>STICK</span> est publié sous <b>licence MIT</b>, fourni tel quel et sans garantie. Le code source est sur <b>github.com/starbudweiser/mSTICK</b>. L'appli s'inspire de Hold My Notes, sans lien avec ses auteurs.</p></div><div class="col" lang="en"><span class="tag">English</span><p class=""><span class="nm"><span class="m">m</span>STICK</span> is released under the <b>MIT license</b>, provided as is and without warranty. The source code is at <b>github.com/starbudweiser/mSTICK</b>. The app is inspired by Hold My Notes and is not affiliated with its authors.</p></div></div><div class="bi "><div class="col" lang="fr"><div class="note"><b>♥ Soutenir le projet</b> : facultatif, aucune fonction n'est bloquée. Lien dans « À propos » : github.com/sponsors/starbudweiser.</div></div><div class="col" lang="en"><div class="note"><b>♥ Support the project</b>: optional, no feature is locked. Link in About: github.com/sponsors/starbudweiser.</div></div></div><div class="bi "><div class="col" lang="fr"><div class="stats"><div class="stat"><div class="v">4</div><div class="l">langues</div></div><div class="stat"><div class="v">8</div><div class="l">croix de fermeture</div></div><div class="stat"><div class="v">7</div><div class="l">couleurs de base</div></div><div class="stat"><div class="v">1.1.5</div><div class="l">version décrite ici</div></div></div></div><div class="col" lang="en"><div class="stats"><div class="stat"><div class="v">4</div><div class="l">languages</div></div><div class="stat"><div class="v">8</div><div class="l">close button styles</div></div><div class="stat"><div class="v">7</div><div class="l">built-in colors</div></div><div class="stat"><div class="v">1.1.5</div><div class="l">version described here</div></div></div></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.1.5</span><b>10</b></div></section>
+</body></html>
