@@ -89,7 +89,7 @@ Les fichiers de synchronisation, les copies Markdown et les exports ne sont pas 
 
 ## Réglages
 
-Thème sombre, clair ou automatique ; police et taille des notes ; couleurs personnalisées ; police très lisible ; texte jusqu'à 150 % et interface de 90 à 150 % (⌥+, ⌥−, ⌥0 hors saisie) ; 8 croix de fermeture, à gauche ou à droite ; Auto Stack, Smart Calc, commandes « / » et rappels ; affichage sur les applis en plein écran ; icône de la barre des menus ; démarrage à l'ouverture de session. L'onglet Mises à jour règle la recherche quotidienne sur GitHub.
+Thème sombre, clair ou automatique ; police et taille des notes ; couleurs personnalisées ; police très lisible ; texte jusqu'à 150 % et interface de 90 à 150 % (⌥+, ⌥−, ⌥0 hors saisie) ; 8 croix de fermeture, à gauche ou à droite ; Auto Stack, Smart Calc, commandes « / » et rappels ; affichage sur les applis en plein écran ; icône de la barre des menus ; démarrage à l'ouverture de session. L'onglet Mises à jour règle la recherche quotidienne sur GitHub. Case cochée, la nouvelle version s'installe toute seule quand mSTICK n'est pas au premier plan, puis l'appli se relance sans prendre le focus ; si vous êtes en train de vous en servir, elle vous est proposée dans une fenêtre.
 
 ![Les réglages](img/reglages-fr.png)
 
@@ -108,6 +108,7 @@ Thème sombre, clair ou automatique ; police et taille des notes ; couleurs pers
 | Échap (en saisie) | Fermer |
 | ⌘W | Fermer |
 | ⌘N | Nouvelle note |
+| ⌘], ⌘[ (⌘$, ⌘^ sur clavier français) | Note active suivante, précédente (ouverte au besoin) |
 | ⌘B, ⌘I, ⌘U | Gras, italique, souligné |
 | ⌘F | Chercher dans la note |
 | ⌘. | Couleur suivante |

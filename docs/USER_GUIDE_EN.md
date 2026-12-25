@@ -89,7 +89,7 @@ Sync files, Markdown copies and exports are not encrypted.
 
 ## Settings
 
-Dark, light or automatic theme; note font and size; custom colors; highly legible font; text up to 150% and interface from 90 to 150% (⌥+, ⌥−, ⌥0 outside text); 8 close button styles, left or right; Auto Stack, Smart Calc, “/” commands and reminders; show over full-screen apps; menu bar icon; start at login. The Updates tab controls the daily check on GitHub.
+Dark, light or automatic theme; note font and size; custom colors; highly legible font; text up to 150% and interface from 90 to 150% (⌥+, ⌥−, ⌥0 outside text); 8 close button styles, left or right; Auto Stack, Smart Calc, “/” commands and reminders; show over full-screen apps; menu bar icon; start at login. The Updates tab controls the daily check on GitHub. With the box ticked, a new version installs by itself when mSTICK is not in the foreground, and the app relaunches without taking focus; if you are using it, the version is offered in a window.
 
 ![Settings](img/reglages-en.png)
 
@@ -108,6 +108,7 @@ Dark, light or automatic theme; note font and size; custom colors; highly legibl
 | Esc (while editing) | Close |
 | ⌘W | Close |
 | ⌘N | New note |
+| ⌘], ⌘[ (⌘$, ⌘^ on a French keyboard) | Next, previous active note (opened if needed) |
 | ⌘B, ⌘I, ⌘U | Bold, italic, underline |
 | ⌘F | Find in the note |
 | ⌘. | Next color |

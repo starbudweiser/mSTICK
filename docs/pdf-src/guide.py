@@ -128,8 +128,8 @@ d.add(title(("Réglages", "Settings"), ("Général", "General")) +
       side("reglages",
                 "<p><b>Apparence</b> : thème sombre, clair ou automatique, police, taille de 10 à 24 pt, couleurs personnalisées.</p><p><b>Lecture</b> : police très lisible, texte jusqu'à 150 %, interface de 90 à 150 % (⌥+, ⌥−, ⌥0 hors saisie).</p><p>Plus bas : 8 croix de fermeture, à gauche ou à droite, Auto Stack, Smart Calc, commandes « / », rappels, plein écran, icône de la barre des menus, démarrage à l'ouverture de session.</p>",
                 "<p><b>Appearance</b>: dark, light or automatic theme, font, size from 10 to 24 pt, custom colors.</p><p><b>Reading</b>: highly legible font, text up to 150%, interface from 90 to 150% (⌥+, ⌥−, ⌥0 outside text).</p><p>Further down: 8 close button styles, left or right, Auto Stack, Smart Calc, “/” commands, reminders, full screen, menu bar icon, start at login.</p>", "56mm") +
-      note(("Si vous masquez l'icône de la barre des menus, relancez mSTICK depuis le Finder pour ouvrir la bibliothèque. L'onglet « Mises à jour » règle la recherche quotidienne.",
-            "If you hide the menu bar icon, open mSTICK again from Finder to get the library. The Updates tab controls the daily update check.")),
+      note(("Si vous masquez l'icône de la barre des menus, relancez mSTICK depuis le Finder pour ouvrir la bibliothèque. L'onglet « Mises à jour » règle la recherche quotidienne : case cochée, la nouvelle version s'installe quand mSTICK n'est pas au premier plan, avec relance sans prise de focus ; sinon elle est proposée.",
+            "If you hide the menu bar icon, open mSTICK again from Finder to get the library. The Updates tab controls the daily check: with the box ticked, a new version installs when mSTICK is not in the foreground and relaunches without taking focus; otherwise it is offered.")),
       ("Réglages", "Settings"))
 
 d.add(title(("Clavier", "Keyboard"), ("Les raccourcis", "Shortcuts")) +
@@ -142,6 +142,7 @@ d.add(title(("Clavier", "Keyboard"), ("Les raccourcis", "Shortcuts")) +
       table((["Dans une note", "Action"], ["In a note", "Action"]),
             [(["Échap", "fermer (pendant la saisie)"], ["Esc", "close (while editing)"]),
              (["⌘W, ⌘N", "fermer, nouvelle note"], ["⌘W, ⌘N", "close, new note"]),
+             (["⌘], ⌘[ (⌘$, ⌘^ en AZERTY)", "note active suivante, précédente"], ["⌘], ⌘[ (⌘$, ⌘^ on AZERTY)", "next, previous active note"]),
              (["⌘B, ⌘I, ⌘U", "gras, italique, souligné"], ["⌘B, ⌘I, ⌘U", "bold, italic, underline"]),
              (["⌘F", "chercher dans la note"], ["⌘F", "find in the note"]),
              (["⌘.", "couleur suivante"], ["⌘.", "next color"]),
